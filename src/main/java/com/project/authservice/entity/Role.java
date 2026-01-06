@@ -1,7 +1,6 @@
 package com.project.authservice.entity;
 
 import jakarta.persistence.*;
-import org.springframework.data.annotation.Id;
 
 @Entity
 public class Role {
@@ -16,5 +15,12 @@ public class Role {
     public enum RoleType {
         USER,
         ADMIN
+    }
+
+    public void setName(String name) {
+        this.name = RoleType.valueOf(name);
+    }
+    public RoleType getName() {
+        return this.name;
     }
 }

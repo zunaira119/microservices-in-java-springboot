@@ -59,5 +59,13 @@ public class User {
     public Collection<? extends GrantedAuthority> getRoles() {
         return java.util.List.of();
     }
+
+    public boolean isEnabled() {
+        return enabled;
+    }
+
+    public void setEnabled(boolean enabled) {
+        this.enabled = enabled;
+    }
     // getters and setters
 }

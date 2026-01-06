@@ -1,6 +1,7 @@
 package com.project.authservice.config;
 
 import com.project.authservice.entity.User;
+import io.jsonwebtoken.JwtException;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.security.Keys;
 import org.springframework.stereotype.Service;
@@ -10,7 +11,7 @@ import java.util.Date;
 @Service
 public class JwtService {
 
-    private final String SECRET = "very_secret_key_123456789";
+    private final String SECRET = "ThisIsAReallyLongJwtSecretKeyThatIsAtLeastThirtyTwoBytesLong!!";
     private final long EXPIRATION = 15 * 60 * 1000;
 
     public String generateToken(User user) {
@@ -31,4 +32,16 @@ public class JwtService {
                 .getBody()
                 .getSubject();
     }
+    public boolean isTokenValid(String token) {
+        try {
+            Jwts.parserBuilder()
+                    .setSigningKey(SECRET.getBytes())
+                    .build()
+                    .parseClaimsJws(token);
+            return true;
+        } catch (JwtException e) {
+            return false;
+        }
+    }
 }
+

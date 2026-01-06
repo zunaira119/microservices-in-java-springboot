@@ -1,7 +1,6 @@
 package com.project.authservice.entity;
 
 import jakarta.persistence.*;
-import org.springframework.data.annotation.Id;
 
 import java.time.Instant;
 
@@ -20,12 +19,33 @@ public class RefreshToken {
     @OneToOne
     private User user;
 
+    // ===== getters =====
+    public Long getId() {
+        return id;
+    }
+
+    public String getToken() {
+        return token;
+    }
+
+    public Instant getExpiryDate() {
+        return expiryDate;
+    }
+
+    public User getUser() {
+        return user;
+    }
+
+    // ===== setters =====
+    public void setToken(String token) {
+        this.token = token;
+    }
+
+    public void setExpiryDate(Instant expiryDate) {
+        this.expiryDate = expiryDate;
+    }
+
     public void setUser(User user) {
-    }
-
-    public void setToken(String string) {
-    }
-
-    public void setExpiryDate(Instant plus) {
+        this.user = user;
     }
 }

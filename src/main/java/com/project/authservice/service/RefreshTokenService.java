@@ -17,12 +17,25 @@ public class RefreshTokenService {
     public RefreshTokenService(RefreshTokenRepository repository) {
         this.repository = repository;
     }
-
     public RefreshToken create(User user) {
+        repository.deleteByUser(user);
+
         RefreshToken token = new RefreshToken();
         token.setUser(user);
         token.setToken(UUID.randomUUID().toString());
-        token.setExpiryDate(Instant.now().plus(7, ChronoUnit.DAYS));
+        token.setExpiryDate(Instant.now().plus(30, ChronoUnit.DAYS));
+
         return repository.save(token);
+    }
+    public RefreshToken verify(String token) {
+        RefreshToken refreshToken = repository.findByToken(token)
+                .orElseThrow(() -> new RuntimeException("Invalid refresh token"));
+
+        if (refreshToken.getExpiryDate().isBefore(Instant.now())) {
+            repository.delete(refreshToken);
+            throw new RuntimeException("Refresh token expired");
+        }
+
+        return refreshToken;
     }
 }
